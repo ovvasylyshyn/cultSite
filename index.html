@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Культурологія — навчальний курс</title>
+    <title>Культурологія </title>
     <meta name="description" content="Навчальний курс з культурології: розділи, лекції, презентації, матеріали та відео." />
     <style>
         :root {
@@ -44,10 +44,13 @@
         .bar { display:flex; align-items:center; justify-content:space-between; padding: 14px 0; }
         .brand { display:flex; gap:12px; align-items:center; }
         .logo {
-            width: 40px; height: 40px; border-radius: 12px;
-            background: conic-gradient(from 180deg, var(--brand), var(--accent), var(--brand));
+            width: 40px;
+            height: 40px;
+            border-radius: 4px;
+            background: linear-gradient(135deg, var(--brand), var(--accent));
             box-shadow: var(--shadow);
         }
+
         nav { display:flex; gap: 14px; flex-wrap: wrap; }
         nav a { padding: 8px 12px; border:1px solid var(--border); border-radius: 999px; background: rgba(255,255,255,0.02); }
         nav a:hover { background: rgba(255,255,255,0.06); }
@@ -123,7 +126,7 @@
         <div class="brand" aria-label="Логотип курсу">
             <div class="logo" aria-hidden="true"></div>
             <div>
-                <strong>Культурологія</strong><br/>
+                <strong>КУЛЬТУРОЛОГІЯ</strong><br/>
 <!--                <small style="color:var(&#45;&#45;muted)">Навчальний курс</small>-->
             </div>
         </div>
@@ -132,15 +135,14 @@
             <a href="#rozdil-1">Розділ 1</a>
             <a href="#rozdil-2">Розділ 2</a>
             <a href="#rozdil-3">Розділ 3</a>
-            <a href="#rozdil-4">Розділ 4</a>
         </nav>
     </div>
 </header>
 
 <main class="container" role="main">
     <section class="hero" aria-labelledby="course-title">
-        <h1 id="course-title">Культурологія </h1>
-        <p>На цій сторінці зібрані розділи дисципліни, теми лекцій та матеріали: документи, презентації, відео, додаткове читання.</p>
+<!--        <h1 id="course-title">Культурологія </h1>-->
+<!--        <p>На цій сторінці зібрані розділи дисципліни, теми лекцій та матеріали: документи, презентації, відео, додаткове читання.</p>-->
         <div class="utils">
             <label class="search" aria-label="Пошук по лекціях">
                 <span aria-hidden="true">🔎</span>
@@ -152,17 +154,17 @@
                     <option value="doc">Лекції (DOC/PDF)</option>
                     <option value="slides">Презентації</option>
                     <option value="video">Відео</option>
-                    <option value="extra">Додаткове</option>
+<!--                    <option value="extra">Додаткове</option>-->
                 </select>
             </div>
-            <a class="pill" href="#syllabus">📄 Програма курсу (силлабус)</a>
+<!--            <a class="pill" href="#syllabus">📄 Програма курсу (силлабус)</a>-->
         </div>
     </section>
 
     <!-- ===== РОЗДІЛ 1 ===== -->
     <section id="rozdil-1" class="section" aria-labelledby="r1-title">
         <h2 id="r1-title">Розділ 1. Вступ до культурології</h2>
-        <p class="desc">Базові поняття, методологія дослідження культури, ключові терміни.</p>
+<!--        <p class="desc">Базові поняття, методологія дослідження культури, ключові терміни.</p>-->
 
         <div class="grid">
             <article class="card col-6" aria-labelledby="r1-l1-title">
@@ -350,69 +352,169 @@
                 </a>
             </div>
         </details>
+
+        <details class="lecture" data-tags="Середньовіччя">
+            <summary>
+                <div class="title">Лекція 7. Культура Середньовіччя</div>
+                <div class="chips">
+                    <span class="chip">презентація</span>
+                    <span class="chip">додаткове</span>
+                </div>
+            </summary>
+            <div class="resources">
+                <a class="btn" data-type="doc" href="https://docs.google.com/document/d/1zGEYwR0Av97vBgodc1BJPKzhTiE3jXNT_KhXSBD-8e8/edit?tab=t.0#heading=h.9otw34mupkg1" target="_blank" rel="noopener">
+                    📝 Конспект лекції <small>(DOCX)</small>
+                </a>
+                <a class="btn" data-type="slides" href="https://docs.google.com/presentation/d/1KzbpvyZRz2jdYAd1I0KyPmk7XjU3tvbT/edit?usp=drive_web&ouid=100812854512243338532&rtpof=true" target="_blank" rel="noopener">
+                    🖥️ Презентація <small>(PPTX)</small>
+                </a>
+                <a class="btn" data-type="video" href="https://www.youtube.com/watch?v=Nqn4skEAQh8" target="_blank" rel="noopener">
+                    ▶️ Відео <small>(YouTube)</small>
+                </a>
+            </div>
+        </details>
+
+        <details class="lecture" data-tags="Київська русь">
+            <summary>
+                <div class="title">Лекція 8. Культура Київської Русі</div>
+                <div class="chips">
+                    <span class="chip">презентація</span>
+                    <span class="chip">додаткове</span>
+                </div>
+            </summary>
+            <div class="resources">
+                <a class="btn" data-type="doc" href="https://docs.google.com/document/d/1bC-0aLUXXWTSZ16l9oAhQiIkV5DuI5BCNVgPPB8udMU/edit?tab=t.0#heading=h.1ssuurbbrmq1" target="_blank" rel="noopener">
+                    📝 Конспект лекції <small>(DOCX)</small>
+                </a>
+                <a class="btn" data-type="slides" href="https://docs.google.com/presentation/d/1YlGJPW3NIsFsRk0QG40HfK2Q2VYEO8F3/edit?usp=drive_web&ouid=100812854512243338532&rtpof=true" target="_blank" rel="noopener">
+                    🖥️ Презентація <small>(PPTX)</small>
+                </a>
+                <a class="btn" data-type="video" href="https://www.youtube.com/watch?v=iPOx_QUpkjA" target="_blank" rel="noopener">
+                    ▶️ Відео <small>(YouTube)</small>
+                </a>
+
+            </div>
+        </details>
+
+        <details class="lecture" data-tags="Відродження">
+            <summary>
+                <div class="title">Лекція 9. Європейське Відродження та український Ренесанс</div>
+                <div class="chips">
+                    <span class="chip">презентація</span>
+                    <span class="chip">додаткове</span>
+                </div>
+            </summary>
+            <div class="resources">
+                <a class="btn" data-type="doc" href="https://docs.google.com/document/d/1BQXBd7emkucZD3oXCcvSSbwjV2sWl1BSFrkS70_Jr3g/edit?tab=t.0" target="_blank" rel="noopener">
+                    📝 Конспект лекції <small>(DOCX)</small>
+                </a>
+                <a class="btn" data-type="slides" href="https://docs.google.com/presentation/d/1RSN9mX0iyFYSMQN2iTAT-gXsdrmVKT1k/edit?usp=drive_web&ouid=100812854512243338532&rtpof=true" target="_blank" rel="noopener">
+                    🖥️ Презентація <small>(PPTX)</small>
+                </a>
+                <a class="btn" data-type="video" href="https://www.youtube.com/watch?v=nu-T8NszlwY" target="_blank" rel="noopener">
+                    ▶️ Відео <small>(YouTube)</small>
+                </a>
+                <a class="btn" data-type="video" href="https://www.youtube.com/watch?v=njiWOrM7Eao" target="_blank" rel="noopener">
+                    ▶️ Відео <small>(YouTube)</small>
+                </a>
+            </div>
+        </details>
+
+        <details class="lecture" data-tags="Відродження">
+            <summary>
+                <div class="title">Лекція 10. Європейська культура ХІХ–ХХ ст</div>
+                <div class="chips">
+                    <span class="chip">презентація</span>
+                    <span class="chip">додаткове</span>
+                </div>
+            </summary>
+            <div class="resources">
+                <a class="btn" data-type="doc" href="https://docs.google.com/document/d/1SseKYhO43Yu9bMjmJ5Y6jaS9tce8NCUEeJNNB3ah86g/edit?tab=t.0#heading=h.2wd1haerd44y" target="_blank" rel="noopener">
+                    📝 Конспект лекції <small>(DOCX)</small>
+                </a>
+                <a class="btn" data-type="slides" href="https://docs.google.com/presentation/d/19dQM8gcoh4GQhst_YoNsZXt04bY3tce5/edit?usp=drive_web&ouid=100812854512243338532&rtpof=true   " target="_blank" rel="noopener">
+                    🖥️ Презентація <small>(PPTX)</small>
+                </a>
+            </div>
+        </details>
+        <details class="lecture" data-tags="Відродження">
+            <summary>
+                <div class="title">Лекція 11. Українська культура XVIII–
+                    XX ст.</div>
+                <div class="chips">
+                    <span class="chip">презентація</span>
+                    <span class="chip">додаткове</span>
+                </div>
+            </summary>
+            <div class="resources">
+                <a class="btn" data-type="doc" href="https://docs.google.com/document/d/1qpOuNIJ88mJXTIzZg6KQs9zKiWQWH_RRyOrkR_atw6o/edit?tab=t.0" target="_blank" rel="noopener">
+                    📝 Конспект лекції <small>(DOCX)</small>
+                </a>
+                <a class="btn" data-type="slides" href="https://docs.google.com/presentation/d/1AcwCiS1qfFcW3a8dYMjF1yWpRLkcK8lY/edit?usp=drive_web&ouid=100812854512243338532&rtpof=true" target="_blank" rel="noopener">
+                    🖥️ Презентація <small>(PPTX)</small>
+                </a>
+                <a class="btn" data-type="slides" href="https://docs.google.com/presentation/d/1EDlXJgdPNb7s7m5L6gCCwqc8squ32H9L/edit?slide=id.p1#slide=id.p1" target="_blank" rel="noopener">
+                    🖥️ Презентація <small>(PPTX)</small>
+                </a>
+
+                <a class="btn" data-type="video" href="https://www.youtube.com/watch?v=fHOoOQgJBWc" target="_blank" rel="noopener">
+                    ▶️ Відео <small>(YouTube)</small>
+                </a>
+                <a class="btn" data-type="video" href="https://www.youtube.com/watch?v=J9PdhZSX9_c" target="_blank" rel="noopener">
+                    ▶️ Відео <small>(YouTube)</small>
+                </a>
+                <a class="btn" data-type="video" href="https://www.youtube.com/watch?v=erjs3JyRpF4" target="_blank" rel="noopener">
+                    ▶️ Відео <small>(YouTube)</small>
+                </a>
+            </div>
+        </details>
+
     </section>
 
     <!-- ===== РОЗДІЛ 3 ===== -->
     <section id="rozdil-3" class="section" aria-labelledby="r3-title">
-        <h2 id="r3-title">Розділ 3. Теорії культури</h2>
-        <p class="desc">Функціоналізм, структуралізм, семіотика, культурні студії.</p>
+        <h2 id="r3-title">Розділ 3. Масова культура та медіа</h2>
+<!--        <p class="desc">Функціоналізм, структуралізм, семіотика, культурні студії.</p>-->
 
         <details class="lecture" data-tags="семіотика структуралізм знаки">
             <summary>
-                <div class="title">Лекція 5. Мова і знаки культури</div>
+                <div class="title">Лекція 12. Проблеми медіа-культури, поширення масової культури</div>
                 <div class="chips">
                     <span class="chip">документи</span>
                     <span class="chip">відео</span>
                 </div>
             </summary>
             <div class="resources">
-                <a class="btn" data-type="doc" href="#" target="_blank" rel="noopener">📝 Конспект</a>
-                <a class="btn" data-type="video" href="#" target="_blank" rel="noopener">▶️ Відео-лекція</a>
-                <a class="btn" data-type="extra" href="#" target="_blank" rel="noopener">📚 Додаткові джерела</a>
+                <a class="btn" data-type="doc" href="  https://docs.google.com/document/d/1Bf7v_MjiBMxvAOBi0HHGI56e_kjlkiWan2f01-i-3Xs/edit?tab=t.0" target="_blank" rel="noopener">
+                    📝 Конспект лекції <small>(DOCX)</small>
+                </a>
+                <a class="btn" data-type="video" href="https://www.youtube.com/watch?v=9FxGPE-BQuU" target="_blank" rel="noopener">
+                    ▶️ Відео <small>(YouTube)</small>
+                </a>
             </div>
         </details>
     </section>
 
-    <!-- ===== РОЗДІЛ 4 ===== -->
-    <section id="rozdil-4" class="section" aria-labelledby="r4-title">
-        <h2 id="r4-title">Розділ 4. Сучасні культурні процеси</h2>
-        <p class="desc">Глобалізація, масова культура, цифрові медіа, ідентичності.</p>
 
-        <details class="lecture" data-tags="медіа масова культура глобалізація">
-            <summary>
-                <div class="title">Лекція 6. Медіа та масова культура</div>
-                <div class="chips">
-                    <span class="chip">презентація</span>
-                    <span class="chip">відео</span>
-                </div>
-            </summary>
-            <div class="resources">
-                <a class="btn" data-type="slides" href="#" target="_blank" rel="noopener">🖥️ Слайди</a>
-                <a class="btn" data-type="video" href="#" target="_blank" rel="noopener">▶️ Лекція онлайн</a>
-                <a class="btn" data-type="doc" href="#" target="_blank" rel="noopener">📝 Конспект</a>
-                <a class="btn" data-type="extra" href="#" target="_blank" rel="noopener">🔗 Рекомендовані ресурси</a>
-            </div>
-        </details>
-    </section>
 
-    <!-- ===== СИЛЛАБУС / ОЦІНЮВАННЯ ===== -->
-    <section id="syllabus" class="section" aria-labelledby="syll-title">
-        <h2 id="syll-title">Програма курсу та оцінювання</h2>
-        <div class="card">
-            <p>Тут можна розмістити PDF з програмою, правила оцінювання, дедлайни, політики курсу, критерії академічної доброчесності тощо.</p>
-            <div class="resources">
-                <a class="btn" data-type="doc" href="#" target="_blank" rel="noopener">📄 Силлабус <small>(PDF)</small></a>
-                <a class="btn" data-type="extra" href="#" target="_blank" rel="noopener">📅 Розклад занять</a>
-            </div>
-        </div>
-    </section>
+<!--    &lt;!&ndash; ===== СИЛЛАБУС / ОЦІНЮВАННЯ ===== &ndash;&gt;-->
+<!--    <section id="syllabus" class="section" aria-labelledby="syll-title">-->
+<!--        <h2 id="syll-title">Програма курсу та оцінювання</h2>-->
+<!--        <div class="card">-->
+<!--            <p>Тут можна розмістити PDF з програмою, правила оцінювання, дедлайни, політики курсу, критерії академічної доброчесності тощо.</p>-->
+<!--            <div class="resources">-->
+<!--                <a class="btn" data-type="doc" href="#" target="_blank" rel="noopener">📄 Силлабус <small>(PDF)</small></a>-->
+<!--                <a class="btn" data-type="extra" href="#" target="_blank" rel="noopener">📅 Розклад занять</a>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </section>-->
 
     <a class="pill top" href="#course-title" aria-label="До початку сторінки">⬆️</a>
 </main>
 
 <footer role="contentinfo">
     <div class="container">
-        <p>© <span id="year"></span> Курс «Культурологія». Викладач: Імʼя Прізвище • Контакти: <a href="mailto:you@example.com">you@example.com</a></p>
+        <p>© <span id="year"></span> Слугоцька Таня </p>
     </div>
 </footer>
 
