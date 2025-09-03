@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Культурологія — навчальний курс</title>
+    <meta name="description" content="Навчальний курс з культурології: розділи, лекції, презентації, матеріали та відео." />
+    <style>
+        :root {
+            --bg: #0f172a;          /* slate-900 */
+            --panel: #111827;       /* gray-900 */
+            --muted: #94a3b8;       /* slate-400 */
+            --text: #e5e7eb;        /* gray-200 */
+            --brand: #22d3ee;       /* cyan-400 */
+            --brand-2: #38bdf8;     /* sky-400 */
+            --accent: #a78bfa;      /* violet-400 */
+            --ok: #34d399;          /* green-400 */
+            --warn: #fbbf24;        /* amber-400 */
+            --danger: #fb7185;      /* rose-400 */
+            --card: #0b1220;        /* deep panel */
+            --border: #1f2937;      /* gray-800 */
+            --radius: 16px;
+            --shadow: 0 10px 30px rgba(0,0,0,0.35);
+        }
+        html, body { height: 100%; }
+        body {
+            margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Noto Sans', 'Helvetica Neue', Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+            background: radial-gradient(1200px 800px at 10% -10%, rgba(56,189,248,0.12), transparent 60%),
+            radial-gradient(1000px 900px at 110% -20%, rgba(167,139,250,0.12), transparent 60%),
+            var(--bg);
+            color: var(--text); line-height: 1.55;
+        }
+        a { color: var(--brand-2); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        /* Header */
+        header {
+            position: sticky; top: 0; z-index: 50;
+            backdrop-filter: blur(12px);
+            background: linear-gradient(180deg, rgba(15,23,42,0.9), rgba(15,23,42,0.6));
+            border-bottom: 1px solid var(--border);
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        .bar { display:flex; align-items:center; justify-content:space-between; padding: 14px 0; }
+        .brand { display:flex; gap:12px; align-items:center; }
+        .logo {
+            width: 40px; height: 40px; border-radius: 12px;
+            background: conic-gradient(from 180deg, var(--brand), var(--accent), var(--brand));
+            box-shadow: var(--shadow);
+        }
+        nav { display:flex; gap: 14px; flex-wrap: wrap; }
+        nav a { padding: 8px 12px; border:1px solid var(--border); border-radius: 999px; background: rgba(255,255,255,0.02); }
+        nav a:hover { background: rgba(255,255,255,0.06); }
+
+        /* Hero */
+        .hero { padding: 34px 0 14px; }
+        .hero h1 { font-size: clamp(28px, 3.6vw, 44px); margin: 0 0 8px; letter-spacing: 0.2px; }
+        .hero p { color: var(--muted); margin: 0; }
+
+        /* Utility row */
+        .utils { display:flex; gap: 14px; align-items:center; flex-wrap: wrap; padding: 18px 0 26px; }
+        .search {
+            flex: 1 1 280px; display:flex; gap:10px; align-items:center;
+            border:1px solid var(--border); border-radius: 999px; padding: 10px 14px; background: #0a0f1d;
+        }
+        .search input { flex:1; background: transparent; border:0; color: var(--text); outline: none; font-size: 16px; }
+        .pill { border:1px solid var(--border); border-radius: 999px; padding: 10px 14px; background: #0a0f1d; color: var(--muted); }
+        .pill select { background: transparent; color: var(--text); border:0; outline:none; }
+
+        /* Section cards */
+        .section { margin: 20px 0 34px; }
+        .section h2 { font-size: clamp(22px, 2.6vw, 28px); margin: 0 0 10px; }
+        .section .desc { color: var(--muted); margin-bottom: 16px; }
+
+        .grid { display:grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+        .col-6 { grid-column: span 6; }
+        .col-12 { grid-column: span 12; }
+        @media (max-width: 860px){ .col-6{ grid-column: span 12; } }
+
+        .card {
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 16px;
+        }
+        .card h3 { margin: 0 0 6px; font-size: 18px; letter-spacing: 0.2px; }
+        .meta { display:flex; gap: 10px; align-items:center; color: var(--muted); font-size: 14px; }
+
+        /* Lecture items */
+        details.lecture { border:1px solid var(--border); border-radius: 14px; overflow: hidden; background:#0b1220; }
+        details.lecture + details.lecture { margin-top: 10px; }
+        details.lecture > summary {
+            list-style: none; cursor: pointer; padding: 14px 16px; display:flex; align-items:center; justify-content: space-between;
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.0));
+        }
+        details.lecture[open] > summary { border-bottom:1px solid var(--border); }
+        summary .title { display:flex; gap:10px; align-items:center; }
+        summary .chips { display:flex; gap:6px; flex-wrap:wrap; }
+        .chip { font-size: 12px; color: var(--muted); border:1px dashed var(--border); border-radius: 999px; padding: 4px 8px; }
+
+        .resources { padding: 14px 16px; display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        @media (max-width: 540px){ .resources{ grid-template-columns: 1fr; } }
+        .btn {
+            display:flex; align-items:center; gap:10px; justify-content:center; text-align:center;
+            padding: 12px 12px; border-radius: 12px; border:1px solid var(--border);
+            background: #0a0f1d; color: var(--text); text-decoration: none; font-weight: 600;
+        }
+        .btn:hover { background: rgba(255,255,255,0.06); }
+        .btn small { font-weight: 500; color: var(--muted); }
+
+        /* Footer */
+        footer { margin: 40px 0; color: var(--muted); text-align:center; }
+        .top { position: fixed; right: 16px; bottom: 16px; }
+
+        /* Visually hidden (for accessibility) */
+        .visually-hidden { position: absolute !important; height: 1px; width: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; }
+    </style>
+</head>
+<body>
+<header role="banner">
+    <div class="container bar">
+        <div class="brand" aria-label="Логотип курсу">
+            <div class="logo" aria-hidden="true"></div>
+            <div>
+                <strong>Культурологія</strong><br/>
+<!--                <small style="color:var(&#45;&#45;muted)">Навчальний курс</small>-->
+            </div>
+        </div>
+        <nav aria-label="Головна навігація">
+            <!-- Порада: замініть посиланнями-якорями на свої розділи -->
+            <a href="#rozdil-1">Розділ 1</a>
+            <a href="#rozdil-2">Розділ 2</a>
+            <a href="#rozdil-3">Розділ 3</a>
+            <a href="#rozdil-4">Розділ 4</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container" role="main">
+    <section class="hero" aria-labelledby="course-title">
+        <h1 id="course-title">Культурологія </h1>
+        <p>На цій сторінці зібрані розділи дисципліни, теми лекцій та матеріали: документи, презентації, відео, додаткове читання.</p>
+        <div class="utils">
+            <label class="search" aria-label="Пошук по лекціях">
+                <span aria-hidden="true">🔎</span>
+                <input id="search" type="search" placeholder="Пошук: тема лекції, ключове слово, автор…" />
+            </label>
+            <div class="pill" aria-label="Фільтр типу матеріалів">
+                <select id="typeFilter" title="Фільтр матеріалів">
+                    <option value="">Усі матеріали</option>
+                    <option value="doc">Лекції (DOC/PDF)</option>
+                    <option value="slides">Презентації</option>
+                    <option value="video">Відео</option>
+                    <option value="extra">Додаткове</option>
+                </select>
+            </div>
+            <a class="pill" href="#syllabus">📄 Програма курсу (силлабус)</a>
+        </div>
+    </section>
+
+    <!-- ===== РОЗДІЛ 1 ===== -->
+    <section id="rozdil-1" class="section" aria-labelledby="r1-title">
+        <h2 id="r1-title">Розділ 1. Вступ до культурології</h2>
+        <p class="desc">Базові поняття, методологія дослідження культури, ключові терміни.</p>
+
+        <div class="grid">
+            <article class="card col-6" aria-labelledby="r1-l1-title">
+                <h3 id="r1-l1-title">Лекція 1. Культурологія як наука.
+                    Теоретичні основи вивчення
+                    культури
+                </h3>
+                <div class="meta">
+<!--                    <span>👤 Викладач: Імʼя Прізвище</span>-->
+<!--                    <span>•</span>-->
+<!--                    <span>⏱ 90 хв</span>-->
+                </div>
+
+                <details class="lecture" data-tags="вступ терміни визначення" open>
+                    <summary>
+                        <div class="title">📚 Матеріали лекції</div>
+                        <div class="chips">
+                            <span class="chip">документи</span>
+                            <span class="chip">презентація</span>
+                            <span class="chip">відео</span>
+                        </div>
+                    </summary>
+                    <div class="resources">
+                        <!-- ЗАМІНІТЬ href на ваші посилання (Google Drive/Docs/YouTube тощо) -->
+                        <a class="btn" data-type="doc" href="https://docs.google.com/document/d/1E7KI0SbRgxwWjnQixZc4e8-_5cHA0rcX/edit" target="_blank" rel="noopener">
+                            📝 Конспект лекції <small>(DOCX)</small>
+                        </a>
+<!--                        <a class="btn" data-type="slides" href="https://drive.google.com" target="_blank" rel="noopener">-->
+<!--                            🖥️ Презентація <small>(PPTX)</small>-->
+<!--                        </a>-->
+                        <a class="btn" data-type="video" href="https://www.youtube.com/watch?v=K_XN4SkkJb0" target="_blank" rel="noopener">
+                            ▶️ Відео <small>(YouTube)</small>
+                        </a>
+<!--                        <a class="btn" data-type="extra" href="#" target="_blank" rel="noopener">-->
+<!--                            📖 Додаткове читання <small>(стаття)</small>-->
+<!--                        </a>-->
+                    </div>
+                </details>
+            </article>
+
+            <article class="card col-6" aria-labelledby="r1-l2-title">
+                <h3 id="r1-l2-title">Лекція 2. Категорії культурології, культурологічний метод</h3>
+                <div class="meta">
+<!--                    <span>👤 Викладач: Імʼя Прізвище</span>-->
+<!--                    <span>•</span>-->
+<!--                    <span>⏱ 90 хв</span>-->
+                </div>
+                <details class="lecture" data-tags="методи аналіз порівняння інтерпретація">
+                    <summary>
+                        <div class="title">📚 Матеріали лекції</div>
+                        <div class="chips">
+                            <span class="chip">документи</span>
+                            <span class="chip">презентація</span>
+                        </div>
+                    </summary>
+                    <div class="resources">
+                        <a class="btn" data-type="doc" href="https://docs.google.com/document/d/1Hh_3QatOQAtD4BY76TIRC3Y153mL_U4x24nzdRRdKWU/edit?tab=t.0" target="_blank" rel="noopener">
+                            📝 Конспект лекції <small>(DOCX)</small>
+                        </a>
+                        <a class="btn" data-type="slides" href="https://docs.google.com/presentation/d/1Xa9E8EuaimvhR-SAsnHdhf-Dz1F1NxmV/edit?usp=drive_web&ouid=100812854512243338532&rtpof=true" target="_blank" rel="noopener">
+                            🖥️ Презентація <small>(PPTX)</small>
+                        </a>
+<!--                        <a class="btn" data-type="video" href="https://www.youtube.com/watch?v=K_XN4SkkJb0" target="_blank" rel="noopener">-->
+<!--                            ▶️ Відео <small>(YouTube)</small>-->
+<!--                        </a>-->
+                    </div>
+                </details>
+            </article>
+
+<!--            <article class="card col-12" aria-labelledby="r1-l3-title">-->
+<!--                <h3 id="r1-l3-title">Семінар 1. Обговорення кейсів</h3>-->
+<!--                <p class="meta">📅 Дата: 12.10.2025 • Формат: дискусія • Оцінювання: активність</p>-->
+<!--                <details class="lecture" data-tags="семінар дискусія приклади кейси">-->
+<!--                    <summary>-->
+<!--                        <div class="title">🗂️ Матеріали до семінару</div>-->
+<!--                        <div class="chips">-->
+<!--                            <span class="chip">завдання</span>-->
+<!--                            <span class="chip">приклади</span>-->
+<!--                        </div>-->
+<!--                    </summary>-->
+<!--                    <div class="resources">-->
+<!--                        <a class="btn" data-type="doc" href="#" target="_blank" rel="noopener">🧩 Завдання <small>(DOCX)</small></a>-->
+<!--                        <a class="btn" data-type="extra" href="#" target="_blank" rel="noopener">📎 Приклади кейсів</a>-->
+<!--                    </div>-->
+<!--                </details>-->
+<!--            </article>-->
+        </div>
+    </section>
+
+    <!-- ===== РОЗДІЛ 2 ===== -->
+    <section id="rozdil-2" class="section" aria-labelledby="r2-title">
+        <h2 id="r2-title">Розділ 2. Історичні етапи розвитку культури</h2>
+<!--        <p class="desc">Античність, Середньовіччя, Відродження, Модерн, Постмодерн.</p>-->
+
+        <details class="lecture" data-tags="античність історія світогляд" open>
+            <summary>
+                <div class="title">Лекція 3. Первісна культура</div>
+                <div class="chips">
+                    <span class="chip">документи</span>
+                    <span class="chip">відео</span>
+                </div>
+            </summary>
+
+            <div class="resources">
+                <a class="btn" data-type="doc" href="https://docs.google.com/document/d/1MM9Tdj6VsROqk506oKYNTcoBv8ofLOEc4RDe723T-pw/edit?tab=t.0" target="_blank" rel="noopener">
+                    📝 Конспект лекції <small>(DOCX)</small>
+                </a>
+                <a class="btn" data-type="slides" href=" https://docs.google.com/presentation/d/1d_OIFmp777bP5IwYApNcF9KJpwc2dkAQ/edit?usp=drive_web&ouid=100812854512243338532&rtpof=true" target="_blank" rel="noopener">
+                    🖥️ Презентація <small>(PPTX)</small>
+                </a>
+                                        <a class="btn" data-type="video" href="https://www.youtube.com/watch?v=F9Ogkw6Zvx8" target="_blank" rel="noopener">
+                                            ▶️ Відео <small>(YouTube)</small>
+                                        </a>
+            </div>
+        </details>
+
+        <details class="lecture" data-tags="середньовіччя релігія мистецтво">
+            <summary>
+                <div class="title">Лекція 4. Культура цивілізацій Давнього
+                    Сходу</div>
+                <div class="chips">
+                    <span class="chip">презентація</span>
+                    <span class="chip">додаткове</span>
+                </div>
+            </summary>
+            <div class="resources">
+                <a class="btn" data-type="doc" href="https://docs.google.com/document/d/1CMzathUPTc9LNToB6eZW63-AVFsnn6aWoM45Cqc2M58/edit?tab=t.0#heading=h.6kvhun4y7tjg" target="_blank" rel="noopener">
+                    📝 Конспект лекції <small>(DOCX)</small>
+                </a>
+                <a class="btn" data-type="slides" href=" https://docs.google.com/presentation/d/12B4DKdiFSPBZWBADwSwziQDCU1auBwg9/edit?usp=drive_web&ouid=100812854512243338532&rtpof=true" target="_blank" rel="noopener">
+                    🖥️ Презентація <small>(PPTX)</small>
+                </a>
+                <a class="btn" data-type="video" href="https://www.youtube.com/watch?v=TQ8lte5Wx8M" target="_blank" rel="noopener">
+                    ▶️ Відео <small>(YouTube)</small>
+                </a>
+                <a class="btn" data-type="video" href="https://www.youtube.com/watch?v=q_4yVyRW_ZQ" target="_blank" rel="noopener">
+                    ▶️ Відео <small>(YouTube)</small>
+                </a>
+
+            </div>
+        </details>
+
+        <details class="lecture" data-tags="давньогрецька культура">
+            <summary>
+                <div class="title">Лекція 5. Антична культура</div>
+                <div class="chips">
+                    <span class="chip">презентація</span>
+                    <span class="chip">додаткове</span>
+                </div>
+            </summary>
+            <div class="resources">
+                <a class="btn" data-type="doc" href="https://docs.google.com/document/d/1nRHLWKKZLaR724fJY-K8W40yangCJSEhtFw2Mb23tT0/edit?tab=t.0#heading=h.9v5s2vu1qgm2" target="_blank" rel="noopener">
+                    📝 Конспект лекції <small>(DOCX)</small>
+                </a>
+                <a class="btn" data-type="slides" href=" https://docs.google.com/presentation/d/1kIj2o72AhwIznevjyIkf5vAWK9sbDDPj/edit?usp=drive_web&ouid=100812854512243338532&rtpof=true" target="_blank" rel="noopener">
+                    🖥️ Презентація <small>(PPTX)</small>
+                </a>
+                <a class="btn" data-type="video" href="https://www.youtube.com/watch?v=Zw-eKy_nCTQ" target="_blank" rel="noopener">
+                    ▶️ Відео <small>(YouTube)</small>
+                </a>
+                <a class="btn" data-type="video" href="https://www.youtube.com/watch?v=HZvV8lQ7ACw" target="_blank" rel="noopener">
+                    ▶️ Відео <small>(YouTube)</small>
+                </a>
+
+            </div>
+        </details>
+
+        <details class="lecture" data-tags="стародавній рим">
+            <summary>
+                <div class="title">Лекція 6. Культура Стародавнього Риму</div>
+                <div class="chips">
+                    <span class="chip">презентація</span>
+                    <span class="chip">додаткове</span>
+                </div>
+            </summary>
+            <div class="resources">
+                <a class="btn" data-type="doc" href="https://docs.google.com/document/d/1b0eHKiHUWVFkEohyKCOkOmwUoPlk_CJW43GS2ZlS5m8/edit?tab=t.0#heading=h.hwjockf9b8pz" target="_blank" rel="noopener">
+                    📝 Конспект лекції <small>(DOCX)</small>
+                </a>
+                <a class="btn" data-type="slides" href=" https://docs.google.com/presentation/d/1c-V4Ji_2yTMyaP8NkY0g-XJPQb5_LTB1/edit?usp=drive_web&ouid=100812854512243338532&rtpof=true" target="_blank" rel="noopener">
+                    🖥️ Презентація <small>(PPTX)</small>
+                </a>
+                <a class="btn" data-type="video" href="https://www.youtube.com/watch?v=K_albU3N2K4" target="_blank" rel="noopener">
+                    ▶️ Відео <small>(YouTube)</small>
+                </a>
+            </div>
+        </details>
+    </section>
+
+    <!-- ===== РОЗДІЛ 3 ===== -->
+    <section id="rozdil-3" class="section" aria-labelledby="r3-title">
+        <h2 id="r3-title">Розділ 3. Теорії культури</h2>
+        <p class="desc">Функціоналізм, структуралізм, семіотика, культурні студії.</p>
+
+        <details class="lecture" data-tags="семіотика структуралізм знаки">
+            <summary>
+                <div class="title">Лекція 5. Мова і знаки культури</div>
+                <div class="chips">
+                    <span class="chip">документи</span>
+                    <span class="chip">відео</span>
+                </div>
+            </summary>
+            <div class="resources">
+                <a class="btn" data-type="doc" href="#" target="_blank" rel="noopener">📝 Конспект</a>
+                <a class="btn" data-type="video" href="#" target="_blank" rel="noopener">▶️ Відео-лекція</a>
+                <a class="btn" data-type="extra" href="#" target="_blank" rel="noopener">📚 Додаткові джерела</a>
+            </div>
+        </details>
+    </section>
+
+    <!-- ===== РОЗДІЛ 4 ===== -->
+    <section id="rozdil-4" class="section" aria-labelledby="r4-title">
+        <h2 id="r4-title">Розділ 4. Сучасні культурні процеси</h2>
+        <p class="desc">Глобалізація, масова культура, цифрові медіа, ідентичності.</p>
+
+        <details class="lecture" data-tags="медіа масова культура глобалізація">
+            <summary>
+                <div class="title">Лекція 6. Медіа та масова культура</div>
+                <div class="chips">
+                    <span class="chip">презентація</span>
+                    <span class="chip">відео</span>
+                </div>
+            </summary>
+            <div class="resources">
+                <a class="btn" data-type="slides" href="#" target="_blank" rel="noopener">🖥️ Слайди</a>
+                <a class="btn" data-type="video" href="#" target="_blank" rel="noopener">▶️ Лекція онлайн</a>
+                <a class="btn" data-type="doc" href="#" target="_blank" rel="noopener">📝 Конспект</a>
+                <a class="btn" data-type="extra" href="#" target="_blank" rel="noopener">🔗 Рекомендовані ресурси</a>
+            </div>
+        </details>
+    </section>
+
+    <!-- ===== СИЛЛАБУС / ОЦІНЮВАННЯ ===== -->
+    <section id="syllabus" class="section" aria-labelledby="syll-title">
+        <h2 id="syll-title">Програма курсу та оцінювання</h2>
+        <div class="card">
+            <p>Тут можна розмістити PDF з програмою, правила оцінювання, дедлайни, політики курсу, критерії академічної доброчесності тощо.</p>
+            <div class="resources">
+                <a class="btn" data-type="doc" href="#" target="_blank" rel="noopener">📄 Силлабус <small>(PDF)</small></a>
+                <a class="btn" data-type="extra" href="#" target="_blank" rel="noopener">📅 Розклад занять</a>
+            </div>
+        </div>
+    </section>
+
+    <a class="pill top" href="#course-title" aria-label="До початку сторінки">⬆️</a>
+</main>
+
+<footer role="contentinfo">
+    <div class="container">
+        <p>© <span id="year"></span> Курс «Культурологія». Викладач: Імʼя Прізвище • Контакти: <a href="mailto:you@example.com">you@example.com</a></p>
+    </div>
+</footer>
+
+<script>
+    // Поточний рік у футері
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Пошук і фільтрація за типом матеріалів
+    const search = document.getElementById('search');
+    const typeFilter = document.getElementById('typeFilter');
+    const lectures = Array.from(document.querySelectorAll('details.lecture'));
+
+    function applyFilters(){
+        const q = (search.value || '').toLowerCase().trim();
+        const type = typeFilter.value; // '', 'doc', 'slides', 'video', 'extra'
+
+        lectures.forEach(det => {
+            const tags = (det.getAttribute('data-tags') || '').toLowerCase();
+            const resources = Array.from(det.querySelectorAll('.btn'));
+
+            // фільтр за типом: показати лекцію, якщо існує кнопка з відповідним data-type
+            const typeMatch = !type || resources.some(b => b.dataset.type === type);
+            // фільтр пошуку: за тегами та текстом у summary
+            const text = det.querySelector('summary')?.innerText.toLowerCase() || '';
+            const qMatch = !q || tags.includes(q) || text.includes(q);
+
+            det.parentElement.style.display = (typeMatch && qMatch) ? '' : 'none';
+        });
+    }
+
+    search.addEventListener('input', applyFilters);
+    typeFilter.addEventListener('change', applyFilters);
+
+    // Клавіша "/" для швидкого фокусу пошуку
+    window.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement !== search) {
+            e.preventDefault(); search.focus();
+        }
+    });
+</script>
+</body>
+</html>
